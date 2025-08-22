@@ -1,0 +1,31 @@
+name: CI
+
+on:
+  push:
+    branches: [ main ]
+  pull_request:
+    branches: [ main ]
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Set up Python
+        uses: actions/setup-python@v4
+        with:
+          python-version: '3.11'
+      - name: Install dependencies (without optional native libs)
+        run: |
+          python -m pip install --upgrade pip
+          # Instala pacotes principais; evita faiss/native libs que quebram em CI
+          pip install pandas numpy streamlit openai groq python-dotenv tabulate openpyxl chardet sqlalchemy
+          # Instalar langchain e community em versões compatíveis
+          pip install 'langchain==0.0.266' 'langchain-community==0.0.20' langchain-experimental
+      - name: Lint (flake8)
+        run: |
+          python -m pip install flake8
+          flake8 --max-line-length=120 || true
+      - name: Run pytest
+        run: |
+          pytest -q
