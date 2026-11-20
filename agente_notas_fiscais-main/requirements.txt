@@ -1,29 +1,8 @@
-
-# Core
-pandas>=1.5.0
-numpy>=1.24
-streamlit>=1.20
-
-# LangChain and community extensions (versioning varies by environment)
-langchain==0.0.266
-langchain-community==0.0.20
-langchain-experimental
-
-# LLM providers / embeddings
-openai
-groq
-
-# Utilities
-tabulate
-holidays
+streamlit
+pandas
+numpy
 openpyxl
-chardet
 python-dotenv
-sqlalchemy
-
-# Optional / native (may fail on some CI / Streamlit hosting). If deploy fails, remove or comment this line.
-## Opcional: faiss-cpu (comentado por padrão — habilite somente se seu host suporta libs nativas)
-# faiss-cpu==1.7.4
-
-# Dev / CI
-flake8
+tabulate
+langchain-groq
+langchain-experimental
