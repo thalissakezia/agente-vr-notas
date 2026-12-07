@@ -5,4 +5,3 @@ openpyxl
 python-dotenv
 tabulate
 langchain-groq
-langchain-experimental

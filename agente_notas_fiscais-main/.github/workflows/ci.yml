@@ -17,4 +17,6 @@ jobs:
       - name: Instalar dependencias
         run: pip install -r requirements.txt
       - name: Verificar sintaxe
-        run: python -m py_compile main.py perguntador_magico.py varinha_magica.py run_qa.py
+        run: python -m py_compile main.py analise_segura.py perguntador_magico.py varinha_magica.py run_qa.py
+      - name: Testes
+        run: pip install pytest && python -m pytest -q tests
